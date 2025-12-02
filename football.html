@@ -1,0 +1,428 @@
+   <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FOOTBALL REPUBLIC</title>
+
+    <style>
+        body {
+            margin: 0;
+            background-image: url("ball2.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: Poppins, Arial, sans-serif;
+        }
+
+        
+        nav {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00cc44;
+        }
+
+        
+        .banner img {
+            width: 140px;
+            margin: 20px;
+        }
+
+        
+        .shop {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 30px;
+        }
+
+        
+        .item {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+        }
+
+        .item img {
+            width: 100%;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .price {
+            margin-top: 10px;
+            font-size: 17px;
+            color: green;
+            font-weight: bold;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .add-btn,
+        .desc-btn {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .add-btn {
+            background: green;
+            color: white;
+        }
+
+        .desc-btn {
+            background: #0066ff;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: darkgreen;
+        }
+
+        .desc-btn:hover {
+            background: #004acc;
+        }
+
+        
+        #cart {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 320px;
+            height: 100%;
+            background: #ffffff;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.25);
+            padding: 20px;
+            transition: 0.4s;
+            overflow-y: auto;
+            z-index: 20;
+        }
+
+        #cart.open {
+            right: 0;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #ccc;
+            padding: 12px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .remove-btn {
+            background: red;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        #checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: black;
+            color: white;
+            margin-top: 15px;
+        }
+
+        
+        #checkout-section,
+        #receipt-section {
+            display: none;
+            background: white;
+            padding: 25px;
+            margin: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        #checkout-section input,
+        #checkout-section select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        
+        #desc-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+        }
+
+        #desc-box {
+            background: white;
+            width: 380px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        #close-desc {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: red;
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#product">Product</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<div class="banner">
+    <img src="football.jpg" alt="Football Logo">
+</div>
+
+
+<div class="shop" id="product">
+
+    <div class="item">
+        <div class="item-title">Adidas Predator</div>
+        <img src="kasut">
+        <div class="price">RM329</div>
+        <button class="desc-btn" onclick="showDesc('predator')">Description</button>
+        <button class="add-btn" onclick="addToCart('Adidas Predator',329)">Add to Cart</button>
+    </div>
+
+    <div class="item">
+        <div class="item-title">Manchester United Home 25/26</div>
+        <img src="baju">
+        <div class="price">RM399</div>
+        <button class="desc-btn" onclick="showDesc('mu')">Description</button>
+        <button class="add-btn" onclick="addToCart('MU Jersey 25/26',399)">Add to Cart</button>
+    </div>
+
+    <div class="item">
+        <div class="item-title">Predator Goalkeeper Gloves</div>
+        <img src="glove">
+        <div class="price">RM60</div>
+        <button class="desc-btn" onclick="showDesc('glove')">Description</button>
+        <button class="add-btn" onclick="addToCart('Goalkeeper Gloves',60)">Add to Cart</button>
+    </div>
+
+    <div class="item">
+        <div class="item-title">FIFA Trionda Ball</div>
+        <img src="bola">
+        <div class="price">RM165</div>
+        <button class="desc-btn" onclick="showDesc('ball')">Description</button>
+        <button class="add-btn" onclick="addToCart('FIFA Trionda Ball',165)">Add to Cart</button>
+    </div>
+
+</div>
+
+
+<div id="cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: RM <span id="total">0</span></h3>
+    <button id="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+</div>
+
+
+<div id="desc-modal">
+    <div id="desc-box">
+        <h2 id="desc-title"></h2>
+        <p id="desc-text"></p>
+        <button id="close-desc" onclick="closeDesc()">Close</button>
+    </div>
+</div>
+
+
+<div id="checkout-section">
+    <h2>Checkout</h2>
+
+    <label>Name:</label>
+    <input type="text" id="name">
+
+    <label>Email:</label>
+    <input type="email" id="email">
+
+    <label>Address:</label>
+    <input type="text" id="address">
+
+    <label>Payment Method:</label>
+    <select id="payment">
+        <option value="Credit Card">Credit Card</option>
+        <option value="Debit Card">Debit Card</option>
+        <option value="Online Banking">Online Banking</option>
+        <option value="Cash on Delivery">Cash on Delivery</option>
+    </select>
+
+    <br><br>
+    <button style="padding:12px;background:green;color:white;width:100%;" onclick="placeOrder()">Place Order</button>
+</div>
+
+
+<div id="receipt-section">
+    <h2>Order Receipt</h2>
+    <p><strong>Name:</strong> <span id="receipt-name"></span></p>
+    <p><strong>Email:</strong> <span id="receipt-email"></span></p>
+    <p><strong>Address:</strong> <span id="receipt-address"></span></p>
+    <p><strong>Payment Method:</strong> <span id="receipt-payment"></span></p>
+
+    <h3>Items Purchased:</h3>
+    <div id="receipt-items"></div>
+
+    <h2>Total Paid: RM<span id="receipt-total"></span></h2>
+</div>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    const descriptions = {
+        predator: {
+            title: "Adidas Predator",
+            text: "Premium football boots designed for power and control. Lightweight, durable, and used by professional players."
+        },
+        mu: {
+            title: "Manchester United Home Kit 25/26",
+            text: "Official MUFC jersey 2025/26 season. Breathable, high-quality fabric with authentic club design."
+        },
+        glove: {
+            title: "Predator Goalkeeper Gloves",
+            text: "Strong grip latex gloves suitable for training & matches. Includes finger protection."
+        },
+        ball: {
+            title: "FIFA World Cup Trionda Ball",
+            text: "Replica of FIFA match ball. Excellent grip, durability, and precision."
+        }
+    };
+
+    function showDesc(product) {
+        document.getElementById("desc-title").innerText = descriptions[product].title;
+        document.getElementById("desc-text").innerText = descriptions[product].text;
+        document.getElementById("desc-modal").style.display = "flex";
+    }
+
+    function closeDesc() {
+        document.getElementById("desc-modal").style.display = "none";
+    }
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        total += price;
+        updateCart();
+        document.getElementById("cart").classList.add("open");
+    }
+
+    function removeItem(i) {
+        total -= cart[i].price;
+        cart.splice(i, 1);
+        updateCart();
+    }
+
+    function updateCart() {
+        let out = "";
+        cart.forEach((item, i) => {
+            out += `
+                <div class="cart-item">
+                    ${item.name} - RM${item.price}
+                    <button class="remove-btn" onclick="removeItem(${i})">X</button>
+                </div>
+            `;
+        });
+        document.getElementById("cart-items").innerHTML = out;
+        document.getElementById("total").innerText = total;
+    }
+
+    function openCheckout() {
+        if (cart.length === 0) return alert("Your cart is empty!");
+        document.getElementById("checkout-section").style.display = "block";
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function placeOrder() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let address = document.getElementById("address").value;
+        let payment = document.getElementById("payment").value;
+
+        if (!name || !email || !address)
+            return alert("Please fill in all fields.");
+
+        document.getElementById("receipt-name").innerText = name;
+        document.getElementById("receipt-email").innerText = email;
+        document.getElementById("receipt-address").innerText = address;
+        document.getElementById("receipt-payment").innerText = payment;
+
+        let r = "";
+        cart.forEach(item => {
+            r += `<div class="receipt-item">${item.name} - RM${item.price}</div>`;
+        });
+        document.getElementById("receipt-items").innerHTML = r;
+        document.getElementById("receipt-total").innerText = total;
+
+        document.getElementById("receipt-section").style.display = "block";
+
+        cart = [];
+        total = 0;
+        updateCart();
+        document.getElementById("cart").classList.remove("open");
+
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+</body>
+</html>
+       
